@@ -1,0 +1,38 @@
+# Mid/Senior Pattern (2027): Containerized Local & CI Parity.
+# - `ipc: host` and `shm_size: 1gb` prevent Chromium tab crashes (`Target crashed`)
+#   caused by Docker's tiny default 64MB `/dev/shm` allocation.
+# - Mounts report folders back to the host so you can inspect traces and HTML reports
+#   locally right after a containerized run.
+services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sdet-playwright-blueprint:latest
+    ipc: host
+    shm_size: '1gb'
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - CI=true
+      - TEST_ENV=${TEST_ENV:-staging}
+    volumes:
+      - ./playwright-report:/app/playwright-report:z
+      - ./test-results:/app/test-results:z
+      - ./allure-results:/app/allure-results:z
+    command: ['npx', 'playwright', 'test', '--project=api', '--project=ui-chromium']
+
+  playwright-smoke:
+    extends:
+      service: playwright-tests
+    command: ['npx', 'playwright', 'test', '--grep', '@smoke']
+
+  k6-perf:
+    image: grafana/k6:0.57.0
+    environment:
+      - API_BASE_URL=${API_BASE_URL:-https://restful-booker.herokuapp.com}
+      - TEST_PROFILE=${TEST_PROFILE:-smoke}
+    volumes:
+      - ./performance:/scripts:ro
+    command: ['run', '/scripts/booking-load.k6.js']
