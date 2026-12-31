@@ -1,5 +1,8 @@
 # SDET Playwright Blueprint (2027)
 
+[[https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml/badge.svg]](https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml)
+[[https://img.shields.io/badge/Live%20Report-Playwright%20HTML-2EAD33?logo=playwright&logoColor=white]](https://gabriel-feltes.github.io/sdet-playwright-blueprint/)
+
 A production-grade QA Automation & SDET framework built in strict **TypeScript**, demonstrating modern quality engineering across **UI E2E**, **API Contract Validation**, **Performance SLOs**, **Containerization**, and **Sharded CI/CD**.
 
 ## Architecture Overview
@@ -72,7 +75,7 @@ flowchart TB
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/sdet-playwright-blueprint.git
+git clone https://github.com/gabriel-feltes/sdet-playwright-blueprint.git
 cd sdet-playwright-blueprint
 cp .env.example .env
 npm ci
