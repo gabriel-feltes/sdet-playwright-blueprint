@@ -1,7 +1,9 @@
 # SDET Playwright Blueprint (2027)
 
-[[https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml/badge.svg]](https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml)
-[[https://img.shields.io/badge/Live%20Report-Playwright%20HTML-2EAD33?logo=playwright&logoColor=white]](https://gabriel-feltes.github.io/sdet-playwright-blueprint/)
+<p>
+  <a href="https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml"><img src="https://github.com/gabriel-feltes/sdet-playwright-blueprint/actions/workflows/ci.yml/badge.svg" alt="QA Automation Pipeline" /></a>
+  <a href="https://gabriel-feltes.github.io/sdet-playwright-blueprint/"><img src="https://img.shields.io/badge/Live%20Report-Playwright%20HTML-2EAD33?logo=playwright&logoColor=white" alt="Live Playwright Report" /></a>
+</p>
 
 A production-grade QA Automation & SDET framework built in strict **TypeScript**, demonstrating modern quality engineering across **UI E2E**, **API Contract Validation**, **Performance SLOs**, **Containerization**, and **Sharded CI/CD**.
 
