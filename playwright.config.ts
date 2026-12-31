@@ -90,6 +90,10 @@ export default defineConfig({
    */
   projects: [
     {
+      name: 'evals',
+      testDir: './tests/evals',
+    },
+    {
       name: 'api',
       testDir: './tests/api',
       use: {

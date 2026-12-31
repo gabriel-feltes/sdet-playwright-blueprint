@@ -11,7 +11,8 @@
       "@factories/*": ["src/factories/*"],
       "@fixtures/*": ["src/fixtures/*"],
       "@pages/*": ["src/pages/*"],
-      "@schemas/*": ["src/schemas/*"]
+      "@schemas/*": ["src/schemas/*"],
+      "@evals/*": ["src/evals/*"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,

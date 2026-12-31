@@ -130,3 +130,4 @@ docker compose run --rm k6-perf
 3. **Self-Cleaning Stateful Tests:** Every CRUD test generates isolated records via `buildBookingPayload()` and deletes them in a `finally` block so parallel workers never collide.
 4. **Sharding with Blob Report Merging:** CI splits UI tests across parallel shards using `--reporter=blob`, then merges all blobs into a single Playwright HTML report and unified Allure report.
 5. **Responsible AI Workflow:** See [`docs/AI_TESTING_STRATEGY.md`](docs/AI_TESTING_STRATEGY.md) for how AI agents accelerate test design and triage while humans retain architectural ownership.
+6. **LLM Evals, RAG & Agent Harness:** `src/evals/` and `tests/evals/` validate retrieval recall, groundedness, abstention, tool-call schemas, and prompt-injection refusals in a dedicated zero-browser `evals` Playwright project (`npm run test:evals`) gated in GitHub Actions.

@@ -157,10 +157,47 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  ai-evals:
+    name: AI Evals, RAG & Agent Harness
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies (no browser download needed)
+        run: npm ci
+
+      - name: Run AI Eval & Agent Harness project
+        run: npx playwright test --project=evals --reporter=blob,allure-playwright,github
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-evals.zip
+
+      - name: Upload Eval blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-report-evals
+          path: blob-report/
+          retention-days: 7
+
+      - name: Upload Eval Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-evals
+          path: allure-results/
+          retention-days: 7
+
   merge-reports:
     name: Merge Playwright HTML & Allure Reports
     if: ${{ !cancelled() }}
-    needs: [api-tests, ui-tests]
+    needs: [api-tests, ui-tests, ai-evals]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
